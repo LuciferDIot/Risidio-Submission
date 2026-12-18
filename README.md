@@ -1,18 +1,19 @@
 # Customer Churn Risk and LLM Reporting Pipeline
 
-An end-to-end Python pipeline that cleans `customer_transactions.csv`, trains a scikit-learn churn model, sends predictions to Gemini (`google-genai`) for structured JSON summaries, and writes `report.json` and `report.html`.
+This project cleans `customer_transactions.csv`, trains a small scikit-learn churn model, sends the scores to Gemini for structured JSON summaries, and saves `report.json` and `report.html`.
 
-## Project Structure
+## Files
 
-- `notebooks/01_eda_and_experiments.ipynb`: Exploratory data analysis, cleaning checks, and 5-fold CV model comparison.
-- `src/data_loader.py`: Loads CSV data, fixes `CUS006` and `CUS008`, and builds features.
-- `src/model.py`: Trains `RandomForestClassifier` with 5-fold CV and scores each customer.
-- `src/llm_client.py`: Calls Gemini Interactions API (`gemini-3.5-flash-lite`) with a Pydantic JSON schema.
-- `src/report_writer.py`: Merges ML scores and AI text into `report.json` and `report.html`.
-- `main.py`: CLI entry point for one-shot runs.
-- `app.py`: Minimal FastAPI web UI to preview CSV inputs, upload files, run the pipeline, and view reports in a browser.
-- `bonus/`: Optional Unreal metadata tooling answers (`answers.md`) and read-only view script (`costume_art_view.py`), kept separate since it is an optional bonus task.
-- `tests/test_pipeline.py`: Automated unit and route tests.
+- `notebooks/01_eda_and_experiments.ipynb`: Data checks, plots, model comparison, and clustering checks.
+- `src/data_loader.py`: Loads the CSV, fixes missing or outlier spend values, and creates model features.
+- `src/model.py`: Trains a `RandomForestClassifier` with 5-fold cross-validation and scores each customer.
+- `src/llm_client.py`: Sends model results to Gemini (`gemini-3.5-flash-lite`) and checks the JSON output with Pydantic.
+- `src/report_writer.py`: Combines model numbers and AI summaries into `report.json` and `report.html`.
+- `main.py`: Runs the full pipeline from the terminal.
+- `app.py`: Simple FastAPI page to view the CSV, upload a file, run the pipeline, and check reports in a browser.
+- `NOTES.md`: Short notes on data fixes, assumptions, and model choices.
+- `report.json` and `report.html`: Generated sample outputs.
+- `bonus/`: Optional Unreal metadata answers (`answers.md`), package (`implementation/`), and console runner (`main.py`).
 
 ## Setup
 
@@ -20,54 +21,60 @@ An end-to-end Python pipeline that cleans `customer_transactions.csv`, trains a 
 
    ```bash
    python -m venv .venv
-   # Windows PowerShell:
+   # Windows PowerShell
    .venv\Scripts\Activate.ps1
-   # macOS / Linux:
+   # macOS or Linux
    source .venv/bin/activate
    ```
 
-2. Install dependencies:
+2. Install the packages:
 
    ```bash
    pip install -r requirements.txt
    ```
 
-3. Configure environment variables (never hardcode API keys):
+3. Add your API key in `.env` (keep keys out of source files):
 
    ```bash
    cp .env.example .env
    ```
 
-   Edit `.env` and set:
+   Open `.env` and add:
    - `GEMINI_API_KEY=your_gemini_api_key_here` (or `LLM_API_KEY`)
    - Optional: `GEMINI_MODEL=gemini-3.5-flash-lite`
 
 ## How to Run
 
-### Option 1: Interactive Browser UI
+### Browser UI
 
 ```bash
 python app.py
 ```
 
-Open `http://127.0.0.1:8000` in a browser to inspect the CSV input, optionally upload a new CSV, click **Run ML and Gemini Pipeline**, and view `report.html` and `report.json`.
+Go to `http://127.0.0.1:8000` to view the CSV preview, upload another CSV if needed, run the pipeline, and open `report.html` or `report.json`.
 
-### Option 2: CLI Pipeline
+### Terminal Run
 
 ```bash
 python main.py
 ```
 
-This generates `report.json` and `report.html` in the project root. Use `python main.py --dry-run` to test ML scoring without calling Gemini.
-
-### Run tests
+This creates `report.json` and `report.html` in the main folder. To test data cleaning and ML scoring without calling Gemini, run:
 
 ```bash
-pytest
+python main.py --dry-run
 ```
 
-### Run the optional bonus script
+### Optional Bonus Tool
+
+Interactive console menu:
 
 ```bash
-python bonus/costume_art_view.py
+python bonus/main.py
+```
+
+Direct command flags:
+
+```bash
+python bonus/main.py --role art --section all
 ```
