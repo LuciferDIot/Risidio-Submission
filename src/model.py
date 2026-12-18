@@ -1,8 +1,8 @@
-"""Trains a LogisticRegression churn model and scores each customer."""
+"""Trains a RandomForest churn model and scores each customer."""
 
 import pandas as pd
 from sklearn.compose import ColumnTransformer
-from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import StratifiedKFold, cross_val_predict, cross_validate
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -24,21 +24,24 @@ def train_and_predict(df: pd.DataFrame) -> tuple[dict, list[dict]]:
     features = df[NUM_FEATURES + CAT_FEATURES]
     target = df["churn_risk"]
 
+    # Scale numbers and one-hot encode Plan_Tier inside one pipeline to avoid leakage.
     preprocessor = ColumnTransformer([
         ("num", StandardScaler(), NUM_FEATURES),
         ("cat", OneHotEncoder(handle_unknown="ignore"), CAT_FEATURES),
     ])
     pipeline = Pipeline([
         ("prep", preprocessor),
-        ("clf", LogisticRegression(random_state=42, max_iter=1000)),
+        ("rf", RandomForestClassifier(n_estimators=50, max_depth=3, random_state=42)),
     ])
 
+    # Stratified folds keep the active and churn ratio balanced across every split.
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
     cv_scores = cross_validate(pipeline, features, target, cv=cv, scoring=["accuracy", "f1", "roc_auc"])
+    # Out-of-fold probabilities avoid optimistic in-sample scores on 20 rows.
     oof_probs = cross_val_predict(pipeline, features, target, cv=cv, method="predict_proba")[:, 1]
 
     metrics = {
-        "model": "LogisticRegression(max_iter=1000)",
+        "model": "RandomForestClassifier(n_estimators=50, max_depth=3)",
         "accuracy": round(float(cv_scores["test_accuracy"].mean()), 3),
         "f1": round(float(cv_scores["test_f1"].mean()), 3),
         "roc_auc": round(float(cv_scores["test_roc_auc"].mean()), 3),
