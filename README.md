@@ -5,11 +5,10 @@ This project cleans `customer_transactions.csv`, trains a small scikit-learn chu
 ## Files
 
 - `notebooks/01_eda_and_experiments.ipynb`: Data checks, plots, model comparison, and clustering checks.
-- `src/data_loader.py`: Loads the CSV, fixes missing or outlier spend values, and creates model features.
-- `src/model.py`: Trains a `RandomForestClassifier` with 5-fold cross-validation and scores each customer.
-- `src/llm_client.py`: Sends model results to Gemini (`gemini-3.5-flash-lite`) and checks the JSON output with Pydantic.
-- `src/report_writer.py`: Combines model numbers and AI summaries into `report.json` and `report.html`.
-- `src/web_views.py`: HTML rendering helpers for the browser dashboard.
+- `src/data/`: Loads the CSV, fixes missing or outlier spend values, and creates model features.
+- `src/ml/`: Trains a `RandomForestClassifier` with 5-fold cross-validation and scores each customer.
+- `src/llm/`: Holds Pydantic output schemas and calls Gemini (`gemini-3.5-flash-lite`).
+- `src/reporting/`: Combines model numbers and AI summaries into `report.json`, `report.html`, and the web UI views.
 - `main.py`: Runs the full pipeline from the terminal.
 - `app.py`: Simple FastAPI page to view the CSV, upload a file, run the pipeline, and check reports in a browser.
 - `NOTES.md`: Short notes on data fixes, assumptions, and model choices.
