@@ -4,9 +4,10 @@ This project cleans `customer_transactions.csv`, trains a small scikit-learn chu
 
 ## Files
 
-- `notebooks/01_eda_and_experiments.ipynb`: Data checks, plots, model comparison, and clustering checks.
-- `src/data/`: Loads the CSV, fixes missing or outlier spend values, and creates model features.
-- `src/ml/`: Trains a `RandomForestClassifier` with 5-fold cross-validation and scores each customer.
+- `notebooks/01_eda_and_experiments.ipynb`: Data checks, plots, model comparison, clustering, and saving `models/churn_pipeline.joblib`.
+- `models/`: Saved scikit-learn pipeline (`churn_pipeline.joblib`) and its 5-fold CV metrics (`model_metrics.json`).
+- `src/data/`: Loads the CSV, fixes missing or outlier spend values, and builds input features.
+- `src/ml/`: Loads the saved `churn_pipeline.joblib` and scores each customer without retraining.
 - `src/llm/`: Holds Pydantic output schemas and calls Gemini (`gemini-3.5-flash-lite`).
 - `src/reporting/`: Combines model numbers and AI summaries into `report.json`, `report.html`, and the web UI views.
 - `main.py`: Runs the full pipeline from the terminal.

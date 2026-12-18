@@ -15,6 +15,7 @@ Inspecting `customer_transactions.csv` (20 rows) turned up two data quality issu
   - `DecisionTree`: accuracy `0.75`, F1 `0.700`, ROC-AUC `0.767`
   - `RandomForest`: accuracy `0.90`, F1 `0.867`, ROC-AUC `0.950`
 - **Risk band thresholds (`0.4` and `0.7`):** Plotting the sorted out-of-fold probabilities shows three clear clusters (`0.000` to `0.287`, `0.440` to `0.648`, and `0.970` to `1.000`), so `0.4` and `0.7` sit directly inside the natural gaps.
+- **Training vs inference:** `notebooks/01_eda_and_experiments.ipynb` handles EDA, CV evaluation, and saves the fitted scikit-learn pipeline (`models/churn_pipeline.joblib`) plus its CV metrics (`models/model_metrics.json`). `main.py` and `app.py` only run preprocessing (`src/data`) and inference (`src/ml`) on input CSVs without retraining.
 
 ## 3. Structured LLM Flow
 
