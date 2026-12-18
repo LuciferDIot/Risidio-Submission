@@ -8,11 +8,10 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 import uvicorn
 
-from src.data_loader import load_and_clean
-from src.llm_client import summarize_with_llm
-from src.model import train_and_predict
-from src.report_writer import save_reports
-from src.web_views import render_dashboard
+from src.data import load_and_clean
+from src.llm import summarize_with_llm
+from src.ml import train_and_predict
+from src.reporting import render_dashboard, save_reports
 
 DEFAULT_CSV = Path("customer_transactions.csv")
 JSON_REPORT = Path("report.json")
