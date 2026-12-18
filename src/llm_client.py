@@ -24,13 +24,13 @@ class StructuredReport(BaseModel):
 
 
 def build_prompt(metrics: dict, customers: list[dict]) -> str:
-    """Builds the prompt with model metrics and per-customer churn predictions."""
+    """Builds a compact prompt with model metrics and per-customer churn predictions."""
     payload = {"model_metrics": metrics, "customers": customers}
     return (
-        "Analyze the customer churn model results below.\n"
-        "Write short, factual 3rd-person summaries referencing the numbers.\n"
-        "Include every customer_id from the input list.\n\n"
-        f"Data:\n{json.dumps(payload, indent=2)}"
+        "Analyze the churn model results below.\n"
+        "Write short, factual 3rd-person summaries using the numbers.\n"
+        "Include every customer_id.\n\n"
+        f"Data:\n{json.dumps(payload, separators=(',', ':'))}"
     )
 
 
@@ -38,6 +38,7 @@ def summarize_with_llm(metrics: dict, customers: list[dict]) -> StructuredReport
     """Calls Gemini Interactions API with a JSON schema and returns validated output."""
     load_dotenv()
 
+    # Support GEMINI_API_KEY, GOOGLE_API_KEY, or LLM_API_KEY from .env or environment.
     api_key = (
         os.getenv("GEMINI_API_KEY")
         or os.getenv("GOOGLE_API_KEY")
@@ -47,7 +48,8 @@ def summarize_with_llm(metrics: dict, customers: list[dict]) -> StructuredReport
     if not api_key:
         raise RuntimeError("Missing API key. Set GEMINI_API_KEY (or LLM_API_KEY) in .env.")
 
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite").strip() or "gemini-2.5-flash-lite"
+    # Default to gemini-3.5-flash-lite for lower token usage.
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
     client = genai.Client(api_key=api_key)
 
     interaction = client.interactions.create(
