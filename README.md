@@ -9,6 +9,7 @@ This project cleans `customer_transactions.csv`, trains a small scikit-learn chu
 - `src/model.py`: Trains a `RandomForestClassifier` with 5-fold cross-validation and scores each customer.
 - `src/llm_client.py`: Sends model results to Gemini (`gemini-3.5-flash-lite`) and checks the JSON output with Pydantic.
 - `src/report_writer.py`: Combines model numbers and AI summaries into `report.json` and `report.html`.
+- `src/web_views.py`: HTML rendering helpers for the browser dashboard.
 - `main.py`: Runs the full pipeline from the terminal.
 - `app.py`: Simple FastAPI page to view the CSV, upload a file, run the pipeline, and check reports in a browser.
 - `NOTES.md`: Short notes on data fixes, assumptions, and model choices.
@@ -67,14 +68,6 @@ python main.py --dry-run
 
 ### Optional Bonus Tool
 
-Interactive console menu:
-
 ```bash
 python bonus/main.py
-```
-
-Direct command flags:
-
-```bash
-python bonus/main.py --role art --section all
 ```

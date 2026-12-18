@@ -1,6 +1,5 @@
-"""CLI and interactive console menu for the Unreal asset metadata views."""
+"""Interactive console menu for Unreal asset metadata views."""
 
-import argparse
 import json
 from pathlib import Path
 import sys
@@ -43,10 +42,10 @@ def _prompt_choice(title: str, options: list[str], allow_back: bool = False) -> 
         if raw in options:
             return raw
 
-        print("Invalid choice. Please enter a listed number, name, or 'q' to exit.")
+        print("Invalid choice. Please try again.")
 
 
-def _run_interactive(assets: list[dict]) -> None:
+def main() -> None:
     """Runs the interactive console menu with back, retry, loop, and exit support."""
     roles = [r.value for r in Role]
     sections = [s.value for s in OutputSection]
@@ -64,45 +63,8 @@ def _run_interactive(assets: list[dict]) -> None:
         if section == "back":
             continue
 
-        view = build_role_view(assets, role=Role(role))
+        view = build_role_view(SAMPLE_ASSETS, role=Role(role))
         print(json.dumps(select_output_section(view, section=OutputSection(section)), indent=2))
-
-
-def _load_assets(input_path: str | None) -> list[dict]:
-    """Loads custom asset JSON or returns the built-in sample assets."""
-    if not input_path:
-        return SAMPLE_ASSETS
-    path = Path(input_path)
-    if not path.exists():
-        raise FileNotFoundError(f"Asset file not found: {path}")
-    assets = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(assets, list):
-        raise ValueError("Input JSON must be an array of asset objects.")
-    return assets
-
-
-def main() -> None:
-    """Runs one-shot CLI output when flags are given, or interactive menu otherwise."""
-    parser = argparse.ArgumentParser(description="Generate a role-based Unreal asset view.")
-    parser.add_argument("--input", help="Optional path to a JSON array of asset metadata.")
-    parser.add_argument("--role", choices=[r.value for r in Role], help="Target team role.")
-    parser.add_argument("--section", choices=[s.value for s in OutputSection], help="Output section to print.")
-    args = parser.parse_args()
-
-    try:
-        assets = _load_assets(args.input)
-    except (FileNotFoundError, ValueError, json.JSONDecodeError) as exc:
-        print(f"Error: {exc}")
-        raise SystemExit(1)
-
-    if args.role or args.section:
-        role = Role(args.role) if args.role else Role.ART
-        section = OutputSection(args.section) if args.section else OutputSection.ALL
-        view = build_role_view(assets, role=role)
-        print(json.dumps(select_output_section(view, section=section), indent=2))
-        return
-
-    _run_interactive(assets)
 
 
 if __name__ == "__main__":
