@@ -8,6 +8,7 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 import app as web_app
+from bonus.costume_art_view import SAMPLE_ASSETS, build_costume_art_view
 from src.data_loader import load_and_clean
 from src.llm_client import StructuredReport, summarize_with_llm
 from src.model import train_and_predict
@@ -92,3 +93,10 @@ def test_web_app_routes(tmp_path, monkeypatch):
     assert run_res.status_code == 303
     assert client.get("/report.json").status_code == 200
     assert client.get("/report.html").status_code == 200
+
+
+def test_bonus_costume_art_view_flags_unused():
+    view = build_costume_art_view(SAMPLE_ASSETS)
+    assert view["total_assets"] == 6
+    assert view["total_size_kb"] == 34650
+    assert [asset["name"] for asset in view["potentially_unused"]] == ["SK_Gown_Lady"]
