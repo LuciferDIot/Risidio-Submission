@@ -1,4 +1,4 @@
-"""Entry point for the customer churn ML and LLM reporting pipeline."""
+"""CLI runner for cleaning data, scoring churn, calling Gemini, and saving reports."""
 
 import json
 import sys
@@ -14,7 +14,7 @@ HTML_OUT = "report.html"
 
 
 def main() -> None:
-    """Runs preprocessing, saved-model prediction, Gemini summary, and report saving."""
+    """Runs data cleaning, saved model scoring, Gemini notes, and writes report files."""
     dry_run = "--dry-run" in sys.argv[1:]
 
     try:
@@ -24,7 +24,7 @@ def main() -> None:
 
         if dry_run:
             prompt = build_prompt(metrics, customers)
-            print(f"Dry-run OK (prompt length={len(prompt)} chars).")
+            print(f"Dry run OK (prompt length={len(prompt)} chars).")
             print(json.dumps(metrics, indent=2))
             return
 

@@ -1,18 +1,18 @@
-"""Pydantic schemas for structured Gemini JSON output."""
+"""Pydantic models for the Gemini JSON response."""
 
 from pydantic import BaseModel, Field
 
 
 class CustomerNote(BaseModel):
-    """Structured LLM summary for one customer."""
+    """Summary and next step for a single customer."""
 
     customer_id: str = Field(description="Customer ID matching the model output.")
-    summary: str = Field(description="One short factual sentence in 3rd person.")
-    action: str = Field(description="One short recommended next step.")
+    summary: str = Field(description="One short factual sentence in third person.")
+    action: str = Field(description="One short next step to try.")
 
 
 class StructuredReport(BaseModel):
-    """Validated JSON schema expected from Gemini."""
+    """Full JSON shape returned by Gemini."""
 
-    overall_summary: str = Field(description="Two to three sentence summary across all customers.")
-    customers: list[CustomerNote] = Field(description="One entry per customer in the input.")
+    overall_summary: str = Field(description="Two to three sentences covering the whole customer list.")
+    customers: list[CustomerNote] = Field(description="One entry for each customer in the input.")

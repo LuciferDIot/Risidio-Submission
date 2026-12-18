@@ -1,4 +1,4 @@
-"""Loads and preprocesses customer CSV data for churn inference."""
+"""Reads and cleans customer CSV files before running churn predictions."""
 
 from pathlib import Path
 from typing import IO
@@ -13,7 +13,7 @@ CAT_FEATURES = ["Plan_Tier"]
 
 
 def load_and_clean(csv_path: str | Path | IO[bytes]) -> pd.DataFrame:
-    """Loads customer CSV, validates columns, fixes bad values, and builds features."""
+    """Loads a customer CSV, checks columns, fixes bad values, and adds tenure_days."""
     if isinstance(csv_path, (str, Path)) and not Path(csv_path).exists():
         raise FileNotFoundError(f"Dataset not found: {csv_path}")
 
@@ -27,12 +27,12 @@ def load_and_clean(csv_path: str | Path | IO[bytes]) -> pd.DataFrame:
     for col in ("Transactions", "Total_Spend_GBP", "Avg_Order_GBP", "Support_Tickets"):
         df[col] = pd.to_numeric(df[col], errors="raise")
 
-    # Fill missing Avg_Order_GBP (e.g. CUS006) using spend / transactions.
+    # Fill missing Avg_Order_GBP (like CUS006) using spend divided by transactions.
     missing = df["Avg_Order_GBP"].isna() & (df["Transactions"] > 0)
     df.loc[missing, "Avg_Order_GBP"] = (df["Total_Spend_GBP"] / df["Transactions"]).round(2)
     df["Avg_Order_GBP"] = df["Avg_Order_GBP"].fillna(0.0)
 
-    # Fix spend outliers past Tukey's 3*IQR fence that break Transactions * Avg_Order_GBP (CUS008).
+    # Fix spend outliers past the 3*IQR fence that do not match Transactions * Avg_Order_GBP (like CUS008).
     expected = df["Transactions"] * df["Avg_Order_GBP"]
     q1, q3 = df["Total_Spend_GBP"].quantile([0.25, 0.75])
     is_outlier = (df["Total_Spend_GBP"] > q3 + 3 * (q3 - q1)) & (df["Total_Spend_GBP"] != expected)
