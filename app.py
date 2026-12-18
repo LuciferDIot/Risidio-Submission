@@ -94,10 +94,7 @@ async def run_pipeline(file: UploadFile | None = File(default=None)):
     """Runs data cleaning, ML scoring, Gemini summary, and writes report files."""
     try:
         if file and file.filename:
-            raw_bytes = await file.read()
-            upload_path = Path("uploaded_transactions.csv")
-            upload_path.write_bytes(raw_bytes)
-            df = load_and_clean(upload_path)
+            df = load_and_clean(io.BytesIO(await file.read()))
         else:
             df = load_and_clean(DEFAULT_CSV)
 
