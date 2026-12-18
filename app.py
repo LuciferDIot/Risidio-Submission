@@ -10,7 +10,7 @@ import uvicorn
 
 from src.data import load_and_clean
 from src.llm import summarize_with_llm
-from src.ml import train_and_predict
+from src.ml import predict_churn
 from src.reporting import render_dashboard, save_reports
 
 DEFAULT_CSV = Path("customer_transactions.csv")
@@ -32,7 +32,7 @@ async def run_pipeline(file: UploadFile | None = File(default=None)):
     try:
         csv_source = io.BytesIO(await file.read()) if (file and file.filename) else DEFAULT_CSV
         df = load_and_clean(csv_source)
-        metrics, customers = train_and_predict(df)
+        metrics, customers = predict_churn(df)
         ai_report = summarize_with_llm(metrics, customers)
         save_reports(metrics, customers, ai_report, JSON_REPORT, HTML_REPORT)
         return RedirectResponse(url="/", status_code=303)
