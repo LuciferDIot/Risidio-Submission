@@ -1,4 +1,4 @@
-"""Simple FastAPI routes to inspect CSV inputs, run the pipeline, and view reports."""
+"""FastAPI web app to preview CSV data, run the pipeline, and show reports."""
 
 import io
 from pathlib import Path
@@ -22,13 +22,13 @@ app = FastAPI(title="Customer Churn AI Pipeline")
 
 @app.get("/", response_class=HTMLResponse)
 def index(error: str = "") -> str:
-    """Displays input CSV preview, upload form, run button, and HTML report output."""
+    """Shows the CSV preview, upload form, run button, and report view."""
     return render_dashboard(DEFAULT_CSV, HTML_REPORT, error=error)
 
 
 @app.post("/run")
 async def run_pipeline(file: UploadFile | None = File(default=None)):
-    """Runs data cleaning, ML scoring, Gemini summary, and writes report files."""
+    """Cleans input data, scores churn, gets Gemini notes, and saves the reports."""
     try:
         csv_source = io.BytesIO(await file.read()) if (file and file.filename) else DEFAULT_CSV
         df = load_and_clean(csv_source)
