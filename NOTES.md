@@ -1,20 +1,20 @@
 # Approach, Assumptions and Notes
 
-## 1. EDA Findings (`notebooks/01_eda_and_experiments.ipynb`)
+## 1. EDA Evidence (`notebooks/01_eda_and_experiments.ipynb`)
 
-Inspecting `customer_transactions.csv` (20 rows) turned up two data quality issues:
-- **Missing value (`CUS006`):** `Avg_Order_GBP` is blank. Across valid rows, `Total_Spend_GBP == Transactions * Avg_Order_GBP`, so `CUS006` is imputed as `11730 / 51 = 230.0`.
-- **Entry outlier (`CUS008`):** `Transactions = 9` and `Avg_Order_GBP = 110`, yet `Total_Spend_GBP` is recorded as `99000` (100x expected `990`). The loader replaces mismatches over 10x expected spend with `Transactions * Avg_Order_GBP = 990.0`.
+Inspecting `customer_transactions.csv` (20 rows) turned up two data quality issues backed by charts and IQR checks:
+- **Missing value (`CUS006`):** `Avg_Order_GBP` is blank. All 19 other rows follow `Total_Spend_GBP == Transactions * Avg_Order_GBP` (ratio `1.0`), so `CUS006` is imputed as `11730 / 51 = 230.0`.
+- **Entry outlier (`CUS008`):** On raw `Total_Spend_GBP`, `Q1 = 645.0`, `Q3 = 6072.5`, and Tukey's extreme upper fence (`Q3 + 3 * IQR`) is `22355.0`. `CUS003` (`19360`) stays below this fence and satisfies `Transactions * Avg_Order_GBP`, whereas `CUS008` (`99000`) sits above `22355.0` and breaks the accounting identity (`9 * 110 = 990`). It is replaced with `990.0`.
 
 ## 2. Target and Model Selection
 
-- **Target definition:** Inactivity relative to the latest active date (`2026-06-30`) defines `churn_risk`: `days_since_active > 90` marks `1` (9 rows) and `<= 90` marks `0` (11 rows).
-- **Leakage prevention:** `days_since_active` defines the label and stays out of model features (`Transactions`, `Total_Spend_GBP`, `Avg_Order_GBP`, `Support_Tickets`, `tenure_days`, `Plan_Tier`).
+- **Target cutoff (`> 90` days):** The sorted `days_since_active` plot shows two clusters separated by a 43-day gap (`43` to `86` days, median `64.5`), while `90` days represents a standard quarterly retention cutoff. Testing both in the notebook showed `90` days (11 active, 9 churn risk) yielded higher CV accuracy (`0.900` vs `0.750`) and F1 (`0.867` vs `0.653`), so `> 90` days was kept.
+- **Leakage prevention:** `days_since_active` defines `churn_risk` and stays out of model features (`Transactions`, `Total_Spend_GBP`, `Avg_Order_GBP`, `Support_Tickets`, `tenure_days`, `Plan_Tier`).
 - **Model comparison (5-fold StratifiedKFold CV):**
   - `LogisticRegression`: accuracy `0.75`, F1 `0.727`, ROC-AUC `0.800`
   - `DecisionTree`: accuracy `0.75`, F1 `0.700`, ROC-AUC `0.767`
   - `RandomForest`: accuracy `0.90`, F1 `0.867`, ROC-AUC `0.950`
-- **Selected approach:** `RandomForestClassifier` achieved the best CV scores while staying simple. Out-of-fold probabilities are used per customer so scores stay realistic on 20 samples.
+- **Risk band thresholds (`0.4` and `0.7`):** Plotting the sorted out-of-fold probabilities shows three clear clusters (`0.000` to `0.287`, `0.440` to `0.648`, and `0.970` to `1.000`), so `0.4` and `0.7` sit directly inside the natural gaps.
 
 ## 3. Structured LLM Flow
 
