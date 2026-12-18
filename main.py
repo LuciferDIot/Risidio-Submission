@@ -3,10 +3,10 @@
 import json
 import sys
 
-from src.data_loader import load_and_clean
-from src.llm_client import build_prompt, summarize_with_llm
-from src.model import train_and_predict
-from src.report_writer import save_reports
+from src.data import load_and_clean
+from src.llm import build_prompt, summarize_with_llm
+from src.ml import train_and_predict
+from src.reporting import save_reports
 
 INPUT_CSV = "customer_transactions.csv"
 JSON_OUT = "report.json"
