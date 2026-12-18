@@ -1,4 +1,4 @@
-"""HTML page builders for the FastAPI browser dashboard."""
+"""HTML templates for the FastAPI dashboard."""
 
 import html
 from pathlib import Path
@@ -6,7 +6,7 @@ import pandas as pd
 
 
 def render_csv_preview(csv_path: Path, limit: int = 8) -> str:
-    """Renders a compact HTML preview table of the input CSV."""
+    """Shows the first few rows of the input CSV in a simple HTML table."""
     if not csv_path.exists():
         return "<p>No input CSV found.</p>"
     df = pd.read_csv(csv_path).head(limit)
@@ -19,7 +19,7 @@ def render_csv_preview(csv_path: Path, limit: int = 8) -> str:
 
 
 def render_dashboard(csv_path: Path, html_report: Path, error: str = "") -> str:
-    """Builds the main FastAPI dashboard page."""
+    """Builds the main FastAPI page."""
     err_html = f"<p style='color:#991b1b;background:#fee2e2;padding:10px;border-radius:6px'>{html.escape(error)}</p>" if error else ""
     out_html = (
         "<p><a href='/report.html' target='_blank'>Open report.html</a> | <a href='/report.json' target='_blank'>View report.json</a></p>"
