@@ -1,0 +1,6 @@
+{
+  "model": "RandomForestClassifier(n_estimators=50, max_depth=3)",
+  "accuracy": 0.9,
+  "f1": 0.867,
+  "roc_auc": 0.95
+}
