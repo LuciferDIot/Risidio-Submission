@@ -1,4 +1,4 @@
-"""Read-only view builder that filters, groups, and checks Unreal asset metadata."""
+"""Read only view builder that filters, groups, and checks Unreal asset metadata."""
 
 from bonus.implementation.enums import Area, OutputSection, ROLE_CATEGORIES, Role, UnusedReason
 
@@ -20,7 +20,7 @@ def _detect_area(name: str, path: str, refs: list[str], costume_paths: set[str])
 
 
 def build_role_view(assets: list[dict], role: Role | str = Role.ART) -> dict:
-    """Builds a read-only asset summary for a valid role without modifying any files."""
+    """Builds a read only asset summary for a role without changing any files."""
     role_enum = Role(role)
     allowed = ROLE_CATEGORIES[role_enum]
 
@@ -66,7 +66,7 @@ def build_role_view(assets: list[dict], role: Role | str = Role.ART) -> dict:
             missing_refs.append({"name": name, "path": path, "missing_targets": missing})
 
     return {
-        "view": f"{role_enum.title()} Team (Read-Only)",
+        "view": f"{role_enum.title()} Team (Read Only)",
         "role": role_enum.value,
         "total_assets": total_assets,
         "total_size_kb": total_kb,
