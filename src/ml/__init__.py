@@ -1,5 +1,5 @@
 """Machine learning subpackage for churn scoring."""
 
-from src.ml.churn_model import train_and_predict
+from src.ml.churn_model import predict_churn
 
-__all__ = ["train_and_predict"]
+__all__ = ["predict_churn"]

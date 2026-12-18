@@ -1,4 +1,4 @@
-"""Loads and cleans customer_transactions.csv for modeling."""
+"""Loads and preprocesses customer CSV data for churn inference."""
 
 from pathlib import Path
 from typing import IO
@@ -24,7 +24,6 @@ def load_and_clean(csv_path: str | Path | IO[bytes]) -> pd.DataFrame:
     if missing_cols:
         raise ValueError(f"Missing columns: {sorted(missing_cols)}")
 
-    # Ensure numeric columns parse cleanly before arithmetic checks.
     for col in ("Transactions", "Total_Spend_GBP", "Avg_Order_GBP", "Support_Tickets"):
         df[col] = pd.to_numeric(df[col], errors="raise")
 
@@ -43,8 +42,4 @@ def load_and_clean(csv_path: str | Path | IO[bytes]) -> pd.DataFrame:
     df["Last_Active_Date"] = pd.to_datetime(df["Last_Active_Date"])
     snapshot = df["Last_Active_Date"].max()
     df["tenure_days"] = (snapshot - df["Signup_Date"]).dt.days
-    df["days_since_active"] = (snapshot - df["Last_Active_Date"]).dt.days
-
-    # Target: inactive > 90 days (days_since_active stays out of features to prevent leakage).
-    df["churn_risk"] = (df["days_since_active"] > 90).astype(int)
     return df
