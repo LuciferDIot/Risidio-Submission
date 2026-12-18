@@ -27,15 +27,19 @@ def summarize_with_llm(metrics: dict, customers: list[dict]) -> StructuredReport
         raise RuntimeError("Missing API key. Set GEMINI_API_KEY (or LLM_API_KEY) in .env.")
 
     model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
-    interaction = genai.Client(api_key=api_key).interactions.create(
-        model=model,
-        input=build_prompt(metrics, customers),
-        response_format={
-            "type": "text",
-            "mime_type": "application/json",
-            "schema": StructuredReport.model_json_schema(),
-        },
-    )
+    # Keep genai.Client in a context manager so its httpx client stays open during the request.
+    with genai.Client(api_key=api_key) as client:
+        interaction = client.interactions.create(
+            model=model,
+            input=build_prompt(metrics, customers),
+            generation_config={"thinking_level": "minimal"},
+            response_format={
+                "type": "text",
+                "mime_type": "application/json",
+                "schema": StructuredReport.model_json_schema(),
+            },
+            timeout=60,
+        )
     if not interaction.output_text:
         raise RuntimeError("Gemini returned an empty response.")
     return StructuredReport.model_validate_json(interaction.output_text)
