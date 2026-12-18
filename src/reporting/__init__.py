@@ -1,1 +1,6 @@
-"""Reporting subpackage."""\nfrom src.reporting.report_writer import save_reports\n__all__ = ["save_reports"]\n
+"""Reporting and web UI rendering subpackage."""
+
+from src.reporting.report_writer import save_reports
+from src.reporting.web_views import render_dashboard
+
+__all__ = ["render_dashboard", "save_reports"]
