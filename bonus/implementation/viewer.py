@@ -41,8 +41,12 @@ def build_role_view(assets: list[dict], role: Role | str = Role.ART) -> dict:
 
         name = str(asset.get("name") or "Unknown")
         path = str(asset.get("path") or "")
-        size_kb = int(asset.get("size_kb") or 0)
-        refs = [str(r) for r in (asset.get("referencers") or [])]
+        try:
+            size_kb = max(0, int(asset.get("size_kb") or 0))
+        except (TypeError, ValueError):
+            size_kb = 0
+        raw_refs = asset.get("referencers")
+        refs = [str(r) for r in raw_refs] if isinstance(raw_refs, list) else []
 
         area = _detect_area(name, path, refs, costume_paths).value
         total_assets += 1
