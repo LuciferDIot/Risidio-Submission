@@ -5,7 +5,7 @@
     "f1": 0.867,
     "roc_auc": 0.95
   },
-  "overall_summary": "The churn model demonstrates strong predictive performance with an accuracy of 0.9 and an ROC AUC of 0.95. High risk customers are concentrated in the Basic plan tier with frequent support tickets, while low risk customers generally show higher spend and transaction volumes.",
+  "overall_summary": "The churn model demonstrates strong predictive performance with an accuracy of 0.9 and an ROC-AUC of 0.95. High churn risk is predominantly concentrated among Basic tier customers with elevated support ticket counts.",
   "customers": [
     {
       "customer_id": "CUS004",
@@ -15,8 +15,8 @@
       "support_tickets": 5,
       "churn_probability": 1.0,
       "risk_level": "high",
-      "ai_summary": "Customer CUS004 has a churn probability of 1.0 with 3 transactions, 210.0 GBP total spend, and 5 support tickets.",
-      "action": "Immediate outreach to resolve support issues and offer plan guidance."
+      "ai_summary": "Customer CUS004 on the Basic plan has 3 transactions, spent 210.0 GBP, submitted 5 support tickets, and has a churn probability of 1.0.",
+      "action": "Initiate immediate retention outreach and address support issues."
     },
     {
       "customer_id": "CUS010",
@@ -26,8 +26,8 @@
       "support_tickets": 5,
       "churn_probability": 1.0,
       "risk_level": "high",
-      "ai_summary": "Customer CUS010 has a churn probability of 1.0 with 5 transactions, 300.0 GBP total spend, and 5 support tickets.",
-      "action": "Investigate support tickets and provide a retention incentive."
+      "ai_summary": "Customer CUS010 on the Basic plan has 5 transactions, spent 300.0 GBP, submitted 5 support tickets, and has a churn probability of 1.0.",
+      "action": "Provide targeted customer support and a retention incentive."
     },
     {
       "customer_id": "CUS017",
@@ -37,8 +37,8 @@
       "support_tickets": 4,
       "churn_probability": 1.0,
       "risk_level": "high",
-      "ai_summary": "Customer CUS017 has a churn probability of 1.0 with 4 transactions, 220.0 GBP total spend, and 4 support tickets.",
-      "action": "Contact customer to address high support ticket volume."
+      "ai_summary": "Customer CUS017 on the Basic plan has 4 transactions, spent 220.0 GBP, submitted 4 support tickets, and has a churn probability of 1.0.",
+      "action": "Investigate unresolved support tickets and offer assistance."
     },
     {
       "customer_id": "CUS020",
@@ -48,8 +48,8 @@
       "support_tickets": 5,
       "churn_probability": 1.0,
       "risk_level": "high",
-      "ai_summary": "Customer CUS020 has a churn probability of 1.0 with 7 transactions, 525.0 GBP total spend, and 5 support tickets.",
-      "action": "Schedule a check-in call to address persistent service issues."
+      "ai_summary": "Customer CUS020 on the Basic plan has 7 transactions, spent 525.0 GBP, submitted 5 support tickets, and has a churn probability of 1.0.",
+      "action": "Contact customer to resolve ticket friction points."
     },
     {
       "customer_id": "CUS002",
@@ -59,8 +59,8 @@
       "support_tickets": 4,
       "churn_probability": 0.98,
       "risk_level": "high",
-      "ai_summary": "Customer CUS002 has a churn probability of 0.98 with 6 transactions, 540.0 GBP total spend, and 4 support tickets.",
-      "action": "Review support history and offer dedicated account assistance."
+      "ai_summary": "Customer CUS002 on the Basic plan has 6 transactions, spent 540.0 GBP, submitted 4 support tickets, and has a churn probability of 0.98.",
+      "action": "Review support history and offer account manager support."
     },
     {
       "customer_id": "CUS014",
@@ -70,8 +70,8 @@
       "support_tickets": 3,
       "churn_probability": 0.97,
       "risk_level": "high",
-      "ai_summary": "Customer CUS014 has a churn probability of 0.97 with 8 transactions, 680.0 GBP total spend, and 3 support tickets.",
-      "action": "Provide targeted engagement campaign to reduce churn risk."
+      "ai_summary": "Customer CUS014 on the Basic plan has 8 transactions, spent 680.0 GBP, submitted 3 support tickets, and has a churn probability of 0.97.",
+      "action": "Send a satisfaction survey and a discount offer."
     },
     {
       "customer_id": "CUS008",
@@ -81,8 +81,8 @@
       "support_tickets": 6,
       "churn_probability": 0.648,
       "risk_level": "medium",
-      "ai_summary": "Customer CUS008 has a churn probability of 0.648 with 9 transactions, 990.0 GBP total spend, and 6 support tickets.",
-      "action": "Monitor support interaction quality and provide proactive service."
+      "ai_summary": "Customer CUS008 on the Basic plan has 9 transactions, spent 990.0 GBP, submitted 6 support tickets, and has a churn probability of 0.648.",
+      "action": "Monitor usage and resolve open support queries."
     },
     {
       "customer_id": "CUS011",
@@ -92,8 +92,8 @@
       "support_tickets": 1,
       "churn_probability": 0.462,
       "risk_level": "medium",
-      "ai_summary": "Customer CUS011 has a churn probability of 0.462 with 20 transactions, 2000.0 GBP total spend, and 1 support ticket.",
-      "action": "Maintain standard engagement and monitor usage metrics."
+      "ai_summary": "Customer CUS011 on the Standard plan has 20 transactions, spent 2000.0 GBP, submitted 1 support ticket, and has a churn probability of 0.462.",
+      "action": "Check-in to ensure ongoing platform satisfaction."
     },
     {
       "customer_id": "CUS012",
@@ -103,8 +103,8 @@
       "support_tickets": 2,
       "churn_probability": 0.44,
       "risk_level": "medium",
-      "ai_summary": "Customer CUS012 has a churn probability of 0.44 with 12 transactions, 1560.0 GBP total spend, and 2 support tickets.",
-      "action": "Send periodic product updates to encourage continuous usage."
+      "ai_summary": "Customer CUS012 on the Standard plan has 12 transactions, spent 1560.0 GBP, submitted 2 support tickets, and has a churn probability of 0.44.",
+      "action": "Provide educational resources on plan benefits."
     },
     {
       "customer_id": "CUS003",
@@ -114,8 +114,8 @@
       "support_tickets": 0,
       "churn_probability": 0.287,
       "risk_level": "low",
-      "ai_summary": "Customer CUS003 has a churn probability of 0.287 with 88 transactions, 19360.0 GBP total spend, and 0 support tickets.",
-      "action": "Acknowledge high value and maintain positive relationship."
+      "ai_summary": "Customer CUS003 on the Premium plan has 88 transactions, spent 19360.0 GBP, submitted 0 support tickets, and has a churn probability of 0.287.",
+      "action": "Maintain standard relationship management."
     },
     {
       "customer_id": "CUS013",
@@ -125,8 +125,8 @@
       "support_tickets": 0,
       "churn_probability": 0.26,
       "risk_level": "low",
-      "ai_summary": "Customer CUS013 has a churn probability of 0.26 with 64 transactions, 13440.0 GBP total spend, and 0 support tickets.",
-      "action": "Continue standard account management for high value tier."
+      "ai_summary": "Customer CUS013 on the Premium plan has 64 transactions, spent 13440.0 GBP, submitted 0 support tickets, and has a churn probability of 0.26.",
+      "action": "Send a thank-you note for high engagement."
     },
     {
       "customer_id": "CUS007",
@@ -136,8 +136,8 @@
       "support_tickets": 3,
       "churn_probability": 0.228,
       "risk_level": "low",
-      "ai_summary": "Customer CUS007 has a churn probability of 0.228 with 14 transactions, 1680.0 GBP total spend, and 3 support tickets.",
-      "action": "Ensure recent support inquiries were successfully resolved."
+      "ai_summary": "Customer CUS007 on the Standard plan has 14 transactions, spent 1680.0 GBP, submitted 3 support tickets, and has a churn probability of 0.228.",
+      "action": "Follow up on recent support ticket resolution."
     },
     {
       "customer_id": "CUS016",
@@ -147,8 +147,8 @@
       "support_tickets": 2,
       "churn_probability": 0.22,
       "risk_level": "low",
-      "ai_summary": "Customer CUS016 has a churn probability of 0.22 with 16 transactions, 1520.0 GBP total spend, and 2 support tickets.",
-      "action": "Keep customer engaged with standard automated newsletters."
+      "ai_summary": "Customer CUS016 on the Standard plan has 16 transactions, spent 1520.0 GBP, submitted 2 support tickets, and has a churn probability of 0.22.",
+      "action": "Keep in regular communication."
     },
     {
       "customer_id": "CUS019",
@@ -158,8 +158,8 @@
       "support_tickets": 3,
       "churn_probability": 0.12,
       "risk_level": "low",
-      "ai_summary": "Customer CUS019 has a churn probability of 0.12 with 30 transactions, 4350.0 GBP total spend, and 3 support tickets.",
-      "action": "Check satisfaction levels regarding recent support requests."
+      "ai_summary": "Customer CUS019 on the Premium plan has 30 transactions, spent 4350.0 GBP, submitted 3 support tickets, and has a churn probability of 0.12.",
+      "action": "Ensure support tickets did not impact experience."
     },
     {
       "customer_id": "CUS009",
@@ -169,8 +169,8 @@
       "support_tickets": 0,
       "churn_probability": 0.044,
       "risk_level": "low",
-      "ai_summary": "Customer CUS009 has a churn probability of 0.044 with 33 transactions, 5280.0 GBP total spend, and 0 support tickets.",
-      "action": "No immediate action needed due to low churn risk."
+      "ai_summary": "Customer CUS009 on the Premium plan has 33 transactions, spent 5280.0 GBP, submitted 0 support tickets, and has a churn probability of 0.044.",
+      "action": "No immediate action required."
     },
     {
       "customer_id": "CUS006",
@@ -180,8 +180,8 @@
       "support_tickets": 1,
       "churn_probability": 0.04,
       "risk_level": "low",
-      "ai_summary": "Customer CUS006 has a churn probability of 0.04 with 51 transactions, 11730.0 GBP total spend, and 1 support ticket.",
-      "action": "Maintain routine relationship management."
+      "ai_summary": "Customer CUS006 on the Premium plan has 51 transactions, spent 11730.0 GBP, submitted 1 support ticket, and has a churn probability of 0.04.",
+      "action": "Continue standard account nurturing."
     },
     {
       "customer_id": "CUS018",
@@ -191,8 +191,8 @@
       "support_tickets": 0,
       "churn_probability": 0.04,
       "risk_level": "low",
-      "ai_summary": "Customer CUS018 has a churn probability of 0.04 with 22 transactions, 2640.0 GBP total spend, and 0 support tickets.",
-      "action": "Continue standard account oversight."
+      "ai_summary": "Customer CUS018 on the Standard plan has 22 transactions, spent 2640.0 GBP, submitted 0 support tickets, and has a churn probability of 0.04.",
+      "action": "Monitor for any changes in usage pattern."
     },
     {
       "customer_id": "CUS005",
@@ -202,8 +202,8 @@
       "support_tickets": 2,
       "churn_probability": 0.038,
       "risk_level": "low",
-      "ai_summary": "Customer CUS005 has a churn probability of 0.038 with 27 transactions, 4050.0 GBP total spend, and 2 support tickets.",
-      "action": "Keep monitoring standard usage patterns."
+      "ai_summary": "Customer CUS005 on the Standard plan has 27 transactions, spent 4050.0 GBP, submitted 2 support tickets, and has a churn probability of 0.038.",
+      "action": "Maintain routine engagement."
     },
     {
       "customer_id": "CUS001",
@@ -213,8 +213,8 @@
       "support_tickets": 1,
       "churn_probability": 0.036,
       "risk_level": "low",
-      "ai_summary": "Customer CUS001 has a churn probability of 0.036 with 42 transactions, 5880.0 GBP total spend, and 1 support ticket.",
-      "action": "No special action required at this time."
+      "ai_summary": "Customer CUS001 on the Premium plan has 42 transactions, spent 5880.0 GBP, submitted 1 support ticket, and has a churn probability of 0.036.",
+      "action": "Acknowledge loyalty."
     },
     {
       "customer_id": "CUS015",
@@ -224,8 +224,8 @@
       "support_tickets": 1,
       "churn_probability": 0.0,
       "risk_level": "low",
-      "ai_summary": "Customer CUS015 has a churn probability of 0.0 with 38 transactions, 6650.0 GBP total spend, and 1 support ticket.",
-      "action": "Retain current service strategy as satisfaction is optimal."
+      "ai_summary": "Customer CUS015 on the Premium plan has 38 transactions, spent 6650.0 GBP, submitted 1 support ticket, and has a churn probability of 0.0.",
+      "action": "No action needed as churn risk is zero."
     }
   ]
 }

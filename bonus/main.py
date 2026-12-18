@@ -63,8 +63,11 @@ def main() -> None:
         if section == "back":
             continue
 
-        view = build_role_view(SAMPLE_ASSETS, role=Role(role))
-        print(json.dumps(select_output_section(view, section=OutputSection(section)), indent=2))
+        try:
+            view = build_role_view(SAMPLE_ASSETS, role=Role(role))
+            print(json.dumps(select_output_section(view, section=OutputSection(section)), indent=2))
+        except (ValueError, KeyError, TypeError) as exc:
+            print(f"Error building view: {exc}")
 
 
 if __name__ == "__main__":
