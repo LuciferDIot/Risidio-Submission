@@ -8,6 +8,10 @@ venv/
 # Environment variables
 .env
 
+# Generated reports
+report.html
+report.json
+
 # Jupyter and pytest cache
 .ipynb_checkpoints/
 .pytest_cache/
