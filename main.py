@@ -5,7 +5,7 @@ import sys
 
 from src.data import load_and_clean
 from src.llm import build_prompt, summarize_with_llm
-from src.ml import train_and_predict
+from src.ml import predict_churn
 from src.reporting import save_reports
 
 INPUT_CSV = "customer_transactions.csv"
@@ -14,12 +14,12 @@ HTML_OUT = "report.html"
 
 
 def main() -> None:
-    """Runs data cleaning, ML scoring, Gemini summary, and report saving."""
+    """Runs preprocessing, saved-model prediction, Gemini summary, and report saving."""
     dry_run = "--dry-run" in sys.argv[1:]
 
     try:
         df = load_and_clean(INPUT_CSV)
-        metrics, customers = train_and_predict(df)
+        metrics, customers = predict_churn(df)
         print(f"Model CV: accuracy={metrics['accuracy']}, f1={metrics['f1']}, roc_auc={metrics['roc_auc']}")
 
         if dry_run:
