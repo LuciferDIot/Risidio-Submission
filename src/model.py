@@ -11,7 +11,7 @@ from src.data_loader import CAT_FEATURES, NUM_FEATURES
 
 
 def _risk_label(probability: float) -> str:
-    """Maps churn probability to low, medium, or high."""
+    """Maps probability using natural cluster gaps seen in EDA (0.00-0.29, 0.44-0.65, 0.97-1.00)."""
     if probability >= 0.7:
         return "high"
     if probability >= 0.4:
