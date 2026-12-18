@@ -31,10 +31,9 @@ class Area(StrEnum):
 
 
 class UnusedReason(StrEnum):
-    """Reasons an asset is flagged for review."""
+    """Reason an asset is flagged for review."""
 
     NO_REFERENCERS = "no referencers"
-    INDIRECT_UNUSED = "only referenced by unused assets"
 
 
 # Shared role-to-category rules so new team views only need one config entry.
