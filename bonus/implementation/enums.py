@@ -1,4 +1,4 @@
-"""Enums and role-mapping rules for Unreal asset metadata views."""
+"""Enums and role mapping rules for Unreal asset metadata views."""
 
 from enum import StrEnum
 
@@ -12,7 +12,7 @@ class Role(StrEnum):
 
 
 class OutputSection(StrEnum):
-    """Selectable report sections for CLI and console output."""
+    """Output sections the user can pick in the console menu."""
 
     ALL = "all"
     GROUPS = "groups"
@@ -22,7 +22,7 @@ class OutputSection(StrEnum):
 
 
 class Area(StrEnum):
-    """Department asset groupings."""
+    """Department asset groups."""
 
     COSTUME = "Costume and Characters"
     MATERIALS = "Materials and Surfaces"
@@ -31,12 +31,12 @@ class Area(StrEnum):
 
 
 class UnusedReason(StrEnum):
-    """Reason an asset is flagged for review."""
+    """Why an asset is flagged for review."""
 
     NO_REFERENCERS = "no referencers"
 
 
-# Shared role-to-category rules so new team views only need one config entry.
+# Shared mapping so adding another team view only takes one config entry.
 ROLE_CATEGORIES: dict[Role, set[str]] = {
     Role.ART: {"Meshes", "Textures", "Materials", "Animations"},
     Role.CAMERA: {"Cameras", "Sequences", "Levels"},

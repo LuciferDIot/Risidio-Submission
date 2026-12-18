@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sys
 
-# Ensure project root is importable when running `python bonus/main.py` directly.
+# Add the project root to sys.path when running `python bonus/main.py` directly.
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
@@ -46,7 +46,7 @@ def _prompt_choice(title: str, options: list[str], allow_back: bool = False) -> 
 
 
 def main() -> None:
-    """Runs the interactive console menu with back, retry, loop, and exit support."""
+    """Runs the console menu with back, retry, loop, and exit support."""
     roles = [r.value for r in Role]
     sections = [s.value for s in OutputSection]
 

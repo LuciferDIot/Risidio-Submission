@@ -1,4 +1,4 @@
-"""Built-in sample asset metadata from the bonus specification."""
+"""Sample Unreal asset metadata from the bonus prompt."""
 
 SAMPLE_ASSETS = [
     {"name": "SM_Chair_01", "category": "Meshes", "path": "/Game/Props/SM_Chair_01", "size_kb": 420, "referencers": ["/Game/Maps/Ballroom"]},
