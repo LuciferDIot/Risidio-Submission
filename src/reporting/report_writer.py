@@ -1,4 +1,4 @@
-"""Saves merged ML scores and LLM summaries to report.json and report.html."""
+"""Writes the churn scores and Gemini notes to report.json and report.html."""
 
 import html
 import json
@@ -14,7 +14,7 @@ def save_reports(
     json_path: str | Path = "report.json",
     html_path: str | Path = "report.html",
 ) -> dict:
-    """Merges ML predictions with AI text and writes JSON and HTML report files."""
+    """Combines ML scores with Gemini notes and writes the JSON and HTML files."""
     notes = {item.customer_id: item for item in ai_report.customers}
     rows = [
         {
@@ -32,7 +32,7 @@ def save_reports(
 
 
 def _render_html(report: dict) -> str:
-    """Builds a clean HTML table combining ML scores and AI summaries."""
+    """Formats the combined report into a simple HTML table."""
     m = report["model_metrics"]
     rows_html = "".join(
         "<tr>"

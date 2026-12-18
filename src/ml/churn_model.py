@@ -1,4 +1,4 @@
-"""Loads the saved scikit-learn pipeline from models/ and scores customers."""
+"""Loads the saved model from models/ and scores each customer."""
 
 import json
 from pathlib import Path
@@ -13,7 +13,7 @@ METRICS_PATH = Path("models/model_metrics.json")
 
 
 def _risk_label(prob: float) -> str:
-    """Maps probability using natural cluster gaps seen in EDA (0.4 and 0.7)."""
+    """Labels churn risk using the 0.4 and 0.7 gaps found in the notebook."""
     if prob >= 0.7:
         return "high"
     return "medium" if prob >= 0.4 else "low"
@@ -24,7 +24,7 @@ def predict_churn(
     model_path: Path = MODEL_PATH,
     metrics_path: Path = METRICS_PATH,
 ) -> tuple[dict, list[dict]]:
-    """Loads the trained pipeline (preprocessing + RandomForest) and predicts scores."""
+    """Loads the trained pipeline from disk and predicts churn scores."""
     if not model_path.exists():
         raise FileNotFoundError(
             f"Saved model not found at {model_path}. Run notebooks/01_eda_and_experiments.ipynb first."
